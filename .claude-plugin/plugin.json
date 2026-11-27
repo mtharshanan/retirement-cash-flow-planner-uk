@@ -1,0 +1,29 @@
+{
+  "name": "retirement-cash-flow-planner-uk",
+  "description": "Build a personalised UK retirement plan as an Excel workbook: annuities (lifetime, fixed-term, purchased life), drawdown, State Pension, ISAs and cash, rest of UK or Scottish tax, net worth, inheritance tax, and a comparison of drawdown, annuity and mixed strategies.",
+  "version": "1.0.0",
+  "author": {
+    "name": "mtharshanan",
+    "url": "https://github.com/mtharshanan"
+  },
+  "homepage": "https://github.com/mtharshanan/retirement-cash-flow-planner-uk",
+  "repository": "https://github.com/mtharshanan/retirement-cash-flow-planner-uk",
+  "license": "MIT",
+  "keywords": [
+    "annuity",
+    "cash-flow",
+    "drawdown",
+    "excel",
+    "inheritance-tax",
+    "isa",
+    "pension",
+    "retirement",
+    "state-pension",
+    "uk"
+  ],
+  "contributors": [
+    {
+      "name": "Vithy Tharan"
+    }
+  ]
+}

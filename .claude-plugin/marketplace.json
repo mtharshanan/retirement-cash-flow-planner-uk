@@ -1,0 +1,23 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "retirement-cash-flow-planner-uk",
+  "description": "Marketplace for the UK Retirement Cash Flow Planner plugin.",
+  "owner": {
+    "name": "mtharshanan",
+    "url": "https://github.com/mtharshanan"
+  },
+  "plugins": [
+    {
+      "name": "retirement-cash-flow-planner-uk",
+      "source": "./",
+      "description": "Build a personalised UK retirement plan as an Excel workbook — annuities, drawdown or a mix, compared side by side — tailored to your own dates, pensions and goals.",
+      "category": "productivity",
+      "author": {
+        "name": "mtharshanan",
+        "url": "https://github.com/mtharshanan"
+      },
+      "homepage": "https://github.com/mtharshanan/retirement-cash-flow-planner-uk",
+      "version": "1.0.0"
+    }
+  ]
+}
