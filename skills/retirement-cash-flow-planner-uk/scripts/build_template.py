@@ -238,11 +238,15 @@ a_person("Birth year", "Birth", 1966, 1970, YR)
 a_person("Birth month (1 to 12)", "BirthM", 5, 9, NUM, "Used for ages, pension access and the first State Pension year")
 a_person("Planning age to report on", "PlanAge", 85, 85, NUM,
          "Results are shown at this age and at the plan's end age (Household section)")
-a_person("Earliest pension access age", "AccAge", 55, 57, NUM,
-         "Normal minimum pension age rises from 55 to 57 on 6 April 2028. Born on or after 6 April 1973: 57. "
-         "Born before 6 April 1971: 55. In between: transitional rules — check with the provider.", yellow=True)
+a_person("Earliest pension access age", "AccAge", None, None, NUM,
+         "Leave blank to work it out from the date of birth: born before 6 April 1971: 55; otherwise 57 "
+         "(normal minimum pension age rises from 55 to 57 on 6 April 2028; births 6 April 1971 to "
+         "5 April 1973 are transitional and use 57). Enter an age to override, e.g. a protected pension age "
+         "confirmed by the provider.", yellow=True)
+_acc = ("IF(AccAge_{n}=\"\",IF(OR(Birth_{n}<1971,AND(Birth_{n}=1971,BirthM_{n}<4)),55,57),AccAge_{n})")
 a_person("Pension access tax year (calculated)", "AccYr",
-         "=Birth_1+AccAge_1-IF(BirthM_1<4,1,0)", "=Birth_2+AccAge_2-IF(BirthM_2<4,1,0)", YR, formula=True)
+         "=Birth_1+" + _acc.format(n=1) + "-IF(BirthM_1<4,1,0)",
+         "=Birth_2+" + _acc.format(n=2) + "-IF(BirthM_2<4,1,0)", YR, formula=True)
 a_person("State Pension age (years)", "SPA", 67, 67, NUM,
          "Check at gov.uk/state-pension-age. 67 for people born 6 March 1961 to 5 April 1977", yellow=True)
 a_person("State Pension age (extra months)", "SPAm", 0, 0, NUM, "For ages such as 66 years and 10 months")
